@@ -6,6 +6,9 @@ public class Aluno {
     private double nota1;
     private double nota2;
     private double media;
+    private boolean nota1Informada;
+    private boolean nota2Informada;
+    private boolean mediaCalculada;
 
     //Metodos getters
     public String getNome() {
@@ -28,6 +31,18 @@ public class Aluno {
         return media;
     }
 
+    public boolean isNota1Informada() {
+        return nota1Informada;
+    }
+
+    public boolean isNota2Informada() {
+        return nota2Informada;
+    }
+
+    public boolean isMediaCalculada() {
+        return mediaCalculada;
+    }
+
     //Métodos setters
     public void setNome(String nome) {
         this.nome = nome;
@@ -40,23 +55,34 @@ public class Aluno {
     public void setNota1(double nota1) {
         if (nota1 < 0 || nota1 > 10) {
             throw new IllegalArgumentException("Nota inválida. A nota deve estar entre 0 e 10.");
+        } else {
+            this.nota1Informada = false;
         }
         this.nota1 = nota1;
+        this.nota1Informada = true;
+
     }
 
     public void setNota2(double nota2) {
         if (nota2 < 0 || nota2 > 10) {
             throw new IllegalArgumentException("Nota inválida. A nota deve estar entre 0 e 10.");
+        } else {
+            this.nota2Informada = false;
         }
         this.nota2 = nota2;
+        this.nota2Informada = true;
     }
 
     //Calcula a média das notas do aluno e armazena no atributo media
     public void calcularMedia() {
+        if (!nota1Informada || !nota2Informada) {
+            throw new IllegalStateException("Não é possível calcular a média. As notas não foram informadas.");
+        }
         if (nota1 < 0 || nota1 > 10 || nota2 < 0 || nota2 > 10) {
             throw new IllegalArgumentException("Notas inválidas. As notas devem estar entre 0 e 10.");
         }
         media = (nota1 + nota2) / 2;
+        this.mediaCalculada = true;
     }
 
     // Método para verificar se o aluno foi aprovado ou reprovado

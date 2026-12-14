@@ -5,7 +5,7 @@ public class AlunoTeste {
         Aluno aluno1 = new Aluno();
         aluno1.setNome("Victor");
         aluno1.setIdade(23);
-        aluno1.setNota1(1.5);
+        aluno1.setNota1(7.5);
         aluno1.setNota2(2.0);
         aluno1.calcularMedia();
 
