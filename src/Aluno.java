@@ -53,24 +53,21 @@ public class Aluno {
     }
 
     public void setNota1(double nota1) {
-        if (nota1 < 0 || nota1 > 10) {
+        if (!Double.isFinite(nota1) || nota1 < 0 || nota1 > 10) {
             throw new IllegalArgumentException("Nota inválida. A nota deve estar entre 0 e 10.");
-        } else {
-            this.nota1Informada = false;
         }
         this.nota1 = nota1;
         this.nota1Informada = true;
-
+        this.mediaCalculada = false;
     }
 
     public void setNota2(double nota2) {
-        if (nota2 < 0 || nota2 > 10) {
+        if (!Double.isFinite(nota2) || nota2 < 0 || nota2 > 10) {
             throw new IllegalArgumentException("Nota inválida. A nota deve estar entre 0 e 10.");
-        } else {
-            this.nota2Informada = false;
         }
         this.nota2 = nota2;
         this.nota2Informada = true;
+        this.mediaCalculada = false;
     }
 
     //Calcula a média das notas do aluno e armazena no atributo media
@@ -78,15 +75,18 @@ public class Aluno {
         if (!nota1Informada || !nota2Informada) {
             throw new IllegalStateException("Não é possível calcular a média. As notas não foram informadas.");
         }
-        if (nota1 < 0 || nota1 > 10 || nota2 < 0 || nota2 > 10) {
+        if (!Double.isFinite(nota1) || nota1 < 0 || nota1 > 10 || !Double.isFinite(nota2) || nota2 < 0 || nota2 > 10) {
             throw new IllegalArgumentException("Notas inválidas. As notas devem estar entre 0 e 10.");
         }
         media = (nota1 + nota2) / 2;
-        this.mediaCalculada = true;
+
     }
 
     // Método para verificar se o aluno foi aprovado ou reprovado
     public String verificarAprovacao() {
+        if (!mediaCalculada) {
+            throw new IllegalStateException("Não é possível verificar a aprovação. A média não foi calculada.");
+        }
         if (media >= 6) {
             return "Aprovado";
         } else {
