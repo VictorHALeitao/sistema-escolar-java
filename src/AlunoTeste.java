@@ -19,7 +19,7 @@ public class AlunoTeste {
             aluno2.setNota1(3);
             aluno2.calcularMedia(); // Tentativa de calcular a média sem informar a segunda nota
             System.out.println("Nome: " + aluno2.getNome() + " - Nota 1: " + aluno2.getNota1() + " - Nota 2: " + aluno2.getNota2() + " - Média: " + aluno2.getMedia());
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             System.out.println("Erro ao calcular a média do aluno(a): " + e.getMessage());
         }
 
