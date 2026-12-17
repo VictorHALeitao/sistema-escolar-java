@@ -12,52 +12,41 @@ public class AlunoTeste {
         System.out.println("Nome: " + aluno1.getNome() + " - Nota 1: " + aluno1.getNota1() + " - Nota 2: " + aluno1.getNota2() + " - Média: " + aluno1.getMedia());
         System.out.println("Situação: " + aluno1.verificarAprovacao());
 
-        Aluno aluno2 = new Aluno();
-        aluno2.setNome("Maria");
-        aluno2.setIdade(22);
-        aluno2.setNota1(7);
-        aluno2.setNota2(9);
-        aluno2.calcularMedia();
+        try {
+            Aluno aluno2 = new Aluno();
+            aluno2.setNome("Mariana");
+            aluno2.setIdade(22);
+            aluno2.setNota1(3);
+            aluno2.calcularMedia(); // Tentativa de calcular a média sem informar a segunda nota
+            System.out.println("Nome: " + aluno2.getNome() + " - Nota 1: " + aluno2.getNota1() + " - Nota 2: " + aluno2.getNota2() + " - Média: " + aluno2.getMedia());
+        } catch (Exception e) {
+            System.out.println("Erro ao calcular a média do aluno(a): " + e.getMessage());
+        }
 
-        System.out.println("Nome: " + aluno2.getNome() + " - Nota 1: " + aluno2.getNota1() + " - Nota 2: " + aluno2.getNota2() + " - Média: " + aluno2.getMedia());
+        try {
+            Aluno alunoInvalido = new Aluno();
+            alunoInvalido.setNome("Lucas");
+            alunoInvalido.setIdade(25);
+            alunoInvalido.setNota1(11); // Tentativa de definir uma nota inválida
+            alunoInvalido.setNota2(5);
+            alunoInvalido.calcularMedia();
+            System.out.println("Nome: " + alunoInvalido.getNome() + " - Nota 1: " + alunoInvalido.getNota1() + " - Nota 2: " + alunoInvalido.getNota2() + " - Média: " + alunoInvalido.getMedia());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erro ao definir a nota do aluno(a): " + e.getMessage());
+        }
 
-        Aluno aluno3 = new Aluno();
-        aluno3.setNome("Carlos");
-        aluno3.setIdade(24);
-        aluno3.setNota1(9);
-        aluno3.calcularMedia();
+        try {
+            Aluno aluno6 = new Aluno();
+            aluno6.setNome("Juliana");
+            aluno6.setIdade(22);
+            aluno6.setNota1(8);
+            aluno6.setNota2(6);
+            aluno6.calcularMedia();
+            aluno6.setNota1(10); // Tentativa de definir uma apos o calculo da média, o que deve invalidar a média calculada anteriormente
 
-        System.out.println("Nome: " + aluno3.getNome() + " - Nota 1: " + aluno3.getNota1() + " - Nota 2: " + aluno3.getNota2() + " - Média: " + aluno3.getMedia());
-
-        Aluno aluno4 = new Aluno();
-        aluno4.setNome("Ana");
-        aluno4.setIdade(21);
-        aluno4.setNota1(8);
-        aluno4.setNota2(6);
-        aluno4.calcularMedia();
-
-        System.out.println("Nome: " + aluno4.getNome() + " - Nota 1: " + aluno4.getNota1() + " - Nota 2: " + aluno4.getNota2() + " - Média: " + aluno4.getMedia());
-        System.out.println("Situação: " + aluno4.verificarAprovacao());
-
-        Aluno aluno5 = new Aluno();
-        aluno5.setNome("Paulo");
-        aluno5.setIdade(20);
-        aluno5.setNota1(7);
-        aluno5.setNota2(8);
-        aluno5.calcularMedia();
-
-        System.out.println("Situação: " + aluno5.verificarAprovacao());
-        System.out.println("Nome: " + aluno5.getNome() + " - Nota 1: " + aluno5.getNota1() + " - Nota 2: " + aluno5.getNota2() + " - Média: " + aluno5.getMedia());
-
-        Aluno aluno6 = new Aluno();
-        aluno6.setNome("Juliana");
-        aluno6.setIdade(22);
-        aluno6.setNota1(9);
-        aluno6.setNota2(7);
-        aluno6.calcularMedia();
-        aluno6.setNota1(1); // Tentativa de definir uma apos o calculo da média, o que deve invalidar a média calculada anteriormente
-
-        System.out.println("Nome: " + aluno6.getNome() + " - Nota 1: " + aluno6.getNota1() + " - Nota 2: " + aluno6.getNota2() + " - Média: " + aluno6.getMedia());
-        System.out.println("Situação: " + aluno6.verificarAprovacao());
+            System.out.println("Nome: " + aluno6.getNome() + " - Nota 1: " + aluno6.getNota1() + " - Nota 2: " + aluno6.getNota2() + " - Média: " + aluno6.getMedia());
+        } catch (IllegalStateException e) {
+            System.out.println("Erro ao acessar a média do aluno(a): " + e.getMessage());
+        }
     }
 }
