@@ -28,6 +28,9 @@ public class Aluno {
     }
 
     public double getMedia() {
+        if (!mediaCalculada) {
+            throw new IllegalStateException("A média desatualizada ou não calculada. Por favor, calcule a média antes de acessá-la.");
+        }
         return media;
     }
 
@@ -79,6 +82,7 @@ public class Aluno {
             throw new IllegalArgumentException("Notas inválidas. As notas devem estar entre 0 e 10.");
         }
         media = (nota1 + nota2) / 2;
+        this.mediaCalculada = true;
 
     }
 
